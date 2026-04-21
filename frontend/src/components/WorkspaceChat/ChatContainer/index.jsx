@@ -47,6 +47,10 @@ export default function ChatContainer({ workspace, knownHistory = [] }) {
   const { chatHistoryRef } = useChatContainerQuickScroll();
   const pendingMessageChecked = useRef(false);
 
+  useEffect(() => {
+    setChatHistory(knownHistory);
+  }, [knownHistory]);
+
   const { listening, resetTranscript } = useSpeechRecognition({
     clearTranscriptOnListen: true,
   });

@@ -139,11 +139,19 @@ WORKDIR /app
 # This avoids esbuild crashing under QEMU when cross-compiling.
 # The output (static HTML/CSS/JS) is platform-independent.
 FROM --platform=$BUILDPLATFORM node:18-slim AS frontend-build
+
+# Accept base path as build argument (defaults to root "/")
+ARG VITE_APP_BASE_PATH=/
+
 WORKDIR /app/frontend
 COPY ./frontend/package.json ./frontend/yarn.lock ./
 RUN yarn install --network-timeout 100000 && yarn cache clean
 COPY ./frontend/ ./
+
+# Build frontend with base path support
+ENV VITE_APP_BASE_PATH=${VITE_APP_BASE_PATH}
 RUN yarn build
+
 WORKDIR /app
 
 # Install server layer

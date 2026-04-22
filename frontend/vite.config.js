@@ -8,7 +8,14 @@ import { visualizer } from "rollup-plugin-visualizer"
 dns.setDefaultResultOrder("verbatim")
 
 // https://vitejs.dev/config/
+// Subpath deployment support. Normalize to leading-slash, no trailing slash
+// (except the root "/"). Defaults to "/" so root deployments are unchanged.
+const rawBase = process.env.VITE_APP_BASE_PATH || "/";
+const basePath =
+  rawBase === "/" ? "/" : `/${rawBase.replace(/^\/+|\/+$/g, "")}/`;
+
 export default defineConfig({
+  base: basePath,
   assetsInclude: [
     './public/piper/ort-wasm-simd-threaded.wasm',
     './public/piper/piper_phonemize.wasm',

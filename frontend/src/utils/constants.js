@@ -1,4 +1,5 @@
-export const API_BASE = import.meta.env.VITE_API_BASE || "/api";
+const APP_BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+export const API_BASE = import.meta.env.VITE_API_BASE || `${APP_BASE}/api`;
 export const ONBOARDING_SURVEY_URL = "https://onboarding.anythingllm.com";
 
 export const AUTH_USER = "anythingllm_user";
@@ -76,8 +77,8 @@ export const LEMONADE_COMMON_URLS = [
 ];
 
 export function fullApiUrl() {
-  if (API_BASE !== "/api") return API_BASE;
-  return `${window.location.origin}/api`;
+  if (import.meta.env.VITE_API_BASE) return import.meta.env.VITE_API_BASE;
+  return `${window.location.origin}${API_BASE}`;
 }
 
 export const POPUP_BROWSER_EXTENSION_EVENT = "NEW_BROWSER_EXTENSION_CONNECTION";

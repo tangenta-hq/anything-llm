@@ -46,7 +46,7 @@ export async function subscribeToPushNotifications() {
     if (!publicKey) return log("No public key found or generated");
 
     const swReg = await navigator.serviceWorker.register(
-      `/service-workers/push-notifications.js?v=${SW_VERSION}`
+      `${import.meta.env.BASE_URL}service-workers/push-notifications.js?v=${SW_VERSION}`
     );
 
     // Check for updates

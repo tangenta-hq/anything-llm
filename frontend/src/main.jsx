@@ -14,6 +14,7 @@ import "@/index.css";
 const isDev = import.meta.env.DEV;
 const REACTWRAP = isDev ? React.Fragment : React.StrictMode;
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -386,7 +387,7 @@ const router = createBrowserRouter([
       },
     ],
   },
-]);
+], { basename: routerBasename });
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <REACTWRAP>
